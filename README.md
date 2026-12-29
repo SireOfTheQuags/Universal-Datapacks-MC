@@ -15,7 +15,7 @@ If you are setting up on a different computer and need to pull the repository:
 **Automatic:** every Monday, GitHub builds the mod for every Minecraft release
 from 26.1 onward and uploads new versions to Modrinth.
 
-**Run it now:** Actions → build → Run workflow.
+**To run manually:** Actions → build → Run workflow.
 
 **Release a code or Fabric change:**
 1. Make your change.
