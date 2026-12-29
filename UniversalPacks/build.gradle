@@ -9,7 +9,7 @@ dependencies {
     implementation 'net.fabricmc:fabric-loader:0.20.1'
 }
 java {
-    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+        toolchain { languageVersion = JavaLanguageVersion.of((project.findProperty('java_version') ?: '25') as int) }
 }
 processResources {
     inputs.property 'mc', mc
