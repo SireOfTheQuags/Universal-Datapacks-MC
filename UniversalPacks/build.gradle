@@ -2,10 +2,19 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 version = '1.0.0'
+def mc = project.minecraft_version
+
 dependencies {
-    minecraft 'com.mojang:minecraft:26.4.1'
+    minecraft "com.mojang:minecraft:${mc}"
     implementation 'net.fabricmc:fabric-loader:0.20.1'
 }
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+processResources {
+    inputs.property 'mc', mc
+    filesMatching('fabric.mod.json') { expand mc: mc }
+}
+tasks.named('jar') {
+    archiveFileName = "UniversalPacks${mc}.jar"
 }

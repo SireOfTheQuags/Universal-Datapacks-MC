@@ -6,5 +6,5 @@
   "environment": "*",
   "entrypoints": { "main": ["me.globaldatapack.GlobalDatapack"] },
   "mixins": ["globaldatapack.mixins.json"],
-  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25" }
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "${mc}", "java": ">=25" }
 }
