@@ -12,18 +12,18 @@ If you are setting up on a different computer and need to pull the repository:
 
 ## Maintenance
 
-**Automatic:** every Monday, GitHub builds the mod for every Minecraft release
+Every Monday, GitHub builds the mod for every Minecraft release
 from 26.1 onward and uploads versions that aren't on Modrinth yet.
 
 **Run manually:** Actions → build → Run workflow.
 
-**Fabric Loader:** the mod sets no minimum. `loader_version` in
-`UniversalPacks/gradle.properties` is only what it is built with.
+**Required Fabric Loader version:** This mod requires version 0.20.1 or higher. `loader_version` in
+`UniversalPacks/gradle.properties` is what the current mod is built with. 
 
-**Version numbers:** automatic, `1.0.<commits touching UniversalPacks since
+Version numbers are done automatically: `1.0.<commits touching UniversalPacks since
 .github/release-base last changed>`. Don't squash or force-push.
 
-**Restart at 1.0.0:** delete all versions on Modrinth, then make any edit to
+To restart at 1.0.0, delete all versions on Modrinth, then make any edit to
 `.github/release-base`, commit, and run the build.
 
 **After an update:** add a datapack to `datapacks` in the game directory,
