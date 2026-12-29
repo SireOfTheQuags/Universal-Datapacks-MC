@@ -15,14 +15,14 @@ If you are setting up on a different computer and need to pull the repository:
 **Automatic:** every Monday, GitHub builds the mod for every Minecraft release
 from 26.1 onward and uploads versions that aren't on Modrinth yet.
 
-**Run it now:** Actions → build → Run workflow.
+**To run manually:** Actions → build → Run workflow.
 
 **To update Fabric Loader for new versions:** change `loader_version` in
 `UniversalPacks/gradle.properties`, then commit and push.
-This also becomes the required Fabric Loader. The versions for old loaders will still be available on
+This also becomes the required minimum Fabric Loader version. The versions for old loaders will still be available on
 Modrinth. Just check the file description.
 
-**Version numbers:** don't edit them. The version is `1.0.<number of commits
+**Version numbers:** don't manually edit them. The version is `1.0.<number of commits
 touching UniversalPacks>`, so any commit in that folder uploads a new set.
 The changelog names the Minecraft and Fabric Loader versions.
 Older versions stay on Modrinth.
