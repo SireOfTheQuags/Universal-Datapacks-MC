@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "globaldatapack",
+  "id": "universalpacks",
   "version": "${modver}",
-  "name": "Global Datapack",
+  "name": "Universal Packs",
   "environment": "*",
   "entrypoints": { "main": ["me.globaldatapack.GlobalDatapack"] },
   "mixins": ["globaldatapack.mixins.json"],
-  "depends": { "fabricloader": ">=${loader}", "minecraft": "${mc}", "java": ">=25" }
+  "depends": { "minecraft": "${mc}", "java": ">=25" }
 }
