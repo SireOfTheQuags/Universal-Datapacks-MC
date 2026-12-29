@@ -10,7 +10,8 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: bash gradlew build
+        working-directory: UniversalPacks
       - uses: actions/upload-artifact@v6
         with:
           name: mod
-          path: build/libs/*.jar
+          path: UniversalPacks/build/libs/*.jar
