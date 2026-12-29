@@ -9,7 +9,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public class GlobalDatapack implements ModInitializer {
     public static Path folder() {
-        return FabricLoader.getInstance().getGameDir().resolve("datapack");
+        return FabricLoader.getInstance().getGameDir().resolve("datapacks");
     }
 
     @Override
