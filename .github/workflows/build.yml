@@ -47,7 +47,7 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $TOKEN" "https://api.modrinth.com/v2/project/$PROJECT/version/$NUM")
           if [ "$code" = 200 ]; then echo "$NUM already uploaded"; exit 0; fi
           if [ "$code" != 404 ]; then echo "Modrinth returned $code"; exit 1; fi
-          data=$(jq -nc --arg p "$PROJECT" --arg n "$NUM" --arg mc "$MC" '{project_id:$p, name:("UniversalPacks "+$n), version_number:$n, game_versions:[$mc], loaders:["fabric"], version_type:"beta", featured:false, dependencies:[], file_parts:["jar"], primary_file:"jar"}')
+          data=$(jq -nc --arg p "$PROJECT" --arg n "$NUM" --arg mc "$MC" '{project_id:$p, name:("UniversalPacks "+$n), version_number:$n, changelog:("Updated for version "+$mc), game_versions:[$mc], loaders:["fabric"], environment:"server_only", version_type:"release", featured:false, dependencies:[], file_parts:["jar"], primary_file:"jar"}')
           curl --fail-with-body -H "Authorization: $TOKEN" -A "SireOfTheQuags/Universal-Datapacks-MC" \
             --form-string "data=$data" -F "jar=@UniversalPacks/build/libs/UniversalPacks$MC.jar" \
             https://api.modrinth.com/v2/version
