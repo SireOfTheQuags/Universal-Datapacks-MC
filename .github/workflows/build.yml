@@ -34,11 +34,14 @@ jobs:
         include: ${{ fromJSON(needs.versions.outputs.list) }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: echo "VER=1.0.$(git rev-list --count HEAD -- UniversalPacks)" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-      - run: bash gradlew build -Pminecraft_version=${{ matrix.mc }} -Pjava_version=${{ matrix.java }}
+      - run: bash gradlew build -Pminecraft_version=${{ matrix.mc }} -Pjava_version=${{ matrix.java }} -Pmod_version=$VER
         working-directory: UniversalPacks
       - uses: actions/upload-artifact@v6
         with:
@@ -51,14 +54,13 @@ jobs:
           PROJECT: ${{ vars.MODRINTH_PROJECT_ID }}
           MC: ${{ matrix.mc }}
         run: |
-          VER=$(sed -n "s/^version = '\(.*\)'/\1/p" UniversalPacks/build.gradle)
           NUM="$VER+$MC"
+          LOADER=$(sed -n 's/^loader_version=//p' UniversalPacks/gradle.properties | tr -d '\r')
           existing=$(curl -sS --fail-with-body -H "Authorization: $TOKEN" "https://api.modrinth.com/v2/project/$PROJECT/version")
           if echo "$existing" | jq -e --arg n "$NUM" 'any(.[]; .version_number == $n)' > /dev/null; then
             echo "$NUM already uploaded"; exit 0
           fi
-          echo "$NUM not found, uploading"
-          data=$(jq -nc --arg p "$PROJECT" --arg n "$NUM" --arg mc "$MC" '{project_id:$p, name:("UniversalPacks "+$n), version_number:$n, changelog:("Updated for version "+$mc), game_versions:[$mc], loaders:["fabric"], environment:"server_only", version_type:"release", featured:false, dependencies:[], file_parts:["jar"], primary_file:"jar"}')
+          data=$(jq -nc --arg p "$PROJECT" --arg n "$NUM" --arg mc "$MC" --arg l "$LOADER" '{project_id:$p, name:("UniversalPacks "+$n), version_number:$n, changelog:("Updated for Minecraft "+$mc+" with Fabric Loader "+$l), game_versions:[$mc], loaders:["fabric"], environment:"server_only", version_type:"release", featured:false, dependencies:[], file_parts:["jar"], primary_file:"jar"}')
           curl --fail-with-body -H "Authorization: $TOKEN" -A "SireOfTheQuags/Universal-Datapacks-MC" \
             --form-string "data=$data" -F "jar=@UniversalPacks/build/libs/UniversalPacks$MC.jar" \
             https://api.modrinth.com/v2/version

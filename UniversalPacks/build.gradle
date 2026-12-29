@@ -1,19 +1,21 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
-version = '1.0.0'
+version = project.findProperty('mod_version') ?: '1.0.0'
 def mc = project.minecraft_version
+def loader = project.loader_version
 
 dependencies {
     minecraft "com.mojang:minecraft:${mc}"
-    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation "net.fabricmc:fabric-loader:${loader}"
 }
 java {
-        toolchain { languageVersion = JavaLanguageVersion.of((project.findProperty('java_version') ?: '25') as int) }
+    toolchain { languageVersion = JavaLanguageVersion.of((project.findProperty('java_version') ?: '25') as int) }
 }
 processResources {
-    inputs.property 'mc', mc
-    filesMatching('fabric.mod.json') { expand mc: mc }
+    def props = [mc: mc, loader: loader, modver: version.toString()]
+    inputs.properties(props)
+    filesMatching('fabric.mod.json') { expand props }
 }
 tasks.named('jar') {
     archiveFileName = "UniversalPacks${mc}.jar"
